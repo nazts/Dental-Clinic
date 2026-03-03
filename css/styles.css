@@ -1,0 +1,190 @@
+/* ===================================
+   Bright Smile Dental - Custom Styles
+   Production-ready CSS
+   =================================== */
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #FAFAF8;
+    color: #0D0D0D;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- Navbar: Transparent by default (over hero) --- */
+#navbar {
+    background: transparent;
+}
+
+/* --- Navbar: Scrolled state (solid background) --- */
+.nav-scrolled {
+    background: rgba(250, 250, 248, 0.97) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 1px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* When scrolled, change text colors to dark */
+.nav-scrolled #navBrandText {
+    color: #0D0D0D !important;
+}
+
+.nav-scrolled .nav-link {
+    color: #6B6B6B !important;
+}
+
+.nav-scrolled .nav-link:hover {
+    color: #7AADA0 !important;
+}
+
+/* Hamburger bars: white by default, dark when scrolled */
+.nav-scrolled #bar1,
+.nav-scrolled #bar2,
+.nav-scrolled #bar3 {
+    background-color: #0D0D0D !important;
+}
+
+/* --- Animations: Fade Up (scroll reveal) --- */
+.fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Animations: Hero staggered fade --- */
+.hero-fade {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.hero-fade.show {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+/* --- Card hover effect --- */
+.card-hover {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Contact cards subtle glow on hover --- */
+.contact-card {
+    transition: transform 0.35s ease, box-shadow 0.35s ease,
+        background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px rgba(122, 173, 160, 0.1);
+}
+
+/* --- Service card image zoom --- */
+.service-img {
+    transition: transform 0.6s ease;
+}
+
+.group:hover .service-img {
+    transform: scale(1.08);
+}
+
+/* --- WhatsApp floating button animation --- */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.whatsapp-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* --- Testimonial stars --- */
+.star {
+    color: #F5A623;
+}
+
+/* --- Mobile Responsive Enhancements --- */
+
+/* Small screens: reduce section padding */
+@media (max-width: 640px) {
+    section {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    .font-serif {
+        word-break: break-word;
+    }
+}
+
+/* Fix for iOS Safari viewport height */
+@supports (-webkit-touch-callout: none) {
+    .min-h-screen {
+        min-height: -webkit-fill-available;
+    }
+}
+
+/* Smooth focus states for accessibility */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #7AADA0;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Print styles */
+@media print {
+
+    #navbar,
+    .whatsapp-float {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    section {
+        page-break-inside: avoid;
+    }
+}
